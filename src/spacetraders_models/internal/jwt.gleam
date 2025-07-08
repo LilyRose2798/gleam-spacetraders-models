@@ -4,9 +4,8 @@ import gleam/json
 import gleam/option.{type Option}
 import gleam/result
 import gleam/string
-import gleam/time/calendar.{type Date}
-import gleam/time/timestamp.{type Timestamp}
-import spacetraders_models/internal/time
+import spacetraders_models/date.{type Date}
+import spacetraders_models/timestamp.{type Timestamp}
 
 pub type JwtDecodeError {
   MissingHeader
@@ -91,10 +90,10 @@ fn jwt_payload_decoder() -> Decoder(JwtPayload) {
   use reset_date <- decode.optional_field(
     "reset_date",
     option.None,
-    decode.optional(time.iso8601_date_decoder()),
+    decode.optional(date.decoder()),
   )
-  use issued_at_int <- decode.field("iat", decode.int)
-  let issued_at = timestamp.from_unix_seconds(issued_at_int)
+  use issued_at_unix <- decode.field("iat", decode.int)
+  let issued_at = timestamp.from_unix(issued_at_unix)
   use subject <- decode.field("sub", decode.string)
   decode.success(JwtPayload(
     identifier:,

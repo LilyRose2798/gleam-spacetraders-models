@@ -1,7 +1,6 @@
 import gleam/dynamic/decode.{type Decoder}
-import gleam/time/timestamp.{type Timestamp}
-import spacetraders_models/internal/time
 import spacetraders_models/ship_symbol.{type ShipSymbol}
+import spacetraders_models/timestamp.{type Timestamp}
 import spacetraders_models/trade_symbol.{type TradeSymbol}
 import spacetraders_models/transaction_type.{type TransactionType}
 import spacetraders_models/waypoint_symbol.{type WaypointSymbol}
@@ -30,7 +29,7 @@ pub fn decoder() -> Decoder(MarketTransaction) {
   use units <- decode.field("units", decode.int)
   use price_per_unit <- decode.field("pricePerUnit", decode.int)
   use total_price <- decode.field("totalPrice", decode.int)
-  use timestamp <- decode.field("timestamp", time.rfc3339_timestamp_decoder())
+  use timestamp <- decode.field("timestamp", timestamp.decoder())
   decode.success(MarketTransaction(
     waypoint_symbol:,
     ship_symbol:,

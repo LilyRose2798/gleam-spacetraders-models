@@ -1,11 +1,10 @@
 import gleam/dynamic/decode.{type Decoder}
 import gleam/option.{type Option}
-import gleam/time/timestamp.{type Timestamp}
 import spacetraders_models/contract_id.{type ContractId}
 import spacetraders_models/contract_terms.{type ContractTerms}
 import spacetraders_models/contract_type.{type ContractType}
 import spacetraders_models/faction_symbol.{type FactionSymbol}
-import spacetraders_models/internal/time
+import spacetraders_models/timestamp.{type Timestamp}
 
 pub type Contract {
   Contract(
@@ -29,7 +28,7 @@ pub fn decoder() -> Decoder(Contract) {
   use deadline_to_accept <- decode.optional_field(
     "deadlineToAccept",
     option.None,
-    decode.optional(time.rfc3339_timestamp_decoder()),
+    decode.optional(timestamp.decoder()),
   )
   decode.success(Contract(
     id:,

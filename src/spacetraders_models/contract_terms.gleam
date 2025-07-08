@@ -1,9 +1,8 @@
 import gleam/dynamic/decode.{type Decoder}
 import gleam/option.{type Option}
-import gleam/time/timestamp.{type Timestamp}
 import spacetraders_models/contract_deliver_good.{type ContractDeliverGood}
 import spacetraders_models/contract_payment.{type ContractPayment}
-import spacetraders_models/internal/time
+import spacetraders_models/timestamp.{type Timestamp}
 
 pub type ContractTerms {
   ContractTerms(
@@ -14,7 +13,7 @@ pub type ContractTerms {
 }
 
 pub fn decoder() -> Decoder(ContractTerms) {
-  use deadline <- decode.field("deadline", time.rfc3339_timestamp_decoder())
+  use deadline <- decode.field("deadline", timestamp.decoder())
   use payment <- decode.field("payment", contract_payment.decoder())
   use deliver <- decode.optional_field(
     "deliver",

@@ -1,7 +1,6 @@
 import gleam/dynamic/decode.{type Decoder}
-import gleam/time/timestamp.{type Timestamp}
-import spacetraders_models/internal/time
 import spacetraders_models/ship_nav_route_waypoint.{type ShipNavRouteWaypoint}
+import spacetraders_models/timestamp.{type Timestamp}
 
 pub type ShipNavRoute {
   ShipNavRoute(
@@ -18,10 +17,7 @@ pub fn decoder() -> Decoder(ShipNavRoute) {
     ship_nav_route_waypoint.decoder(),
   )
   use origin <- decode.field("origin", ship_nav_route_waypoint.decoder())
-  use departure_time <- decode.field(
-    "departureTime",
-    time.rfc3339_timestamp_decoder(),
-  )
-  use arrival <- decode.field("arrival", time.rfc3339_timestamp_decoder())
+  use departure_time <- decode.field("departureTime", timestamp.decoder())
+  use arrival <- decode.field("arrival", timestamp.decoder())
   decode.success(ShipNavRoute(destination:, origin:, departure_time:, arrival:))
 }

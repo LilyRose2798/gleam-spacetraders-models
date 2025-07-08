@@ -1,9 +1,8 @@
 import gleam/dynamic.{type Dynamic}
 import gleam/dynamic/decode.{type Decoder}
 import gleam/option.{type Option}
-import gleam/time/timestamp.{type Timestamp}
 import spacetraders_models/agent_event_id.{type AgentEventId}
-import spacetraders_models/internal/time
+import spacetraders_models/timestamp.{type Timestamp}
 
 pub type AgentEvent {
   AgentEvent(
@@ -24,6 +23,6 @@ pub fn decoder() -> Decoder(AgentEvent) {
     option.None,
     decode.optional(decode.dynamic),
   )
-  use created_at <- decode.field("createdAt", time.rfc3339_timestamp_decoder())
+  use created_at <- decode.field("createdAt", timestamp.decoder())
   decode.success(AgentEvent(id:, type_:, message:, data:, created_at:))
 }

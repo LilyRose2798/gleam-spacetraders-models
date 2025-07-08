@@ -1,8 +1,7 @@
 import gleam/dynamic/decode.{type Decoder}
 import gleam/option.{type Option}
-import gleam/time/timestamp.{type Timestamp}
-import spacetraders_models/internal/time
 import spacetraders_models/ship_symbol.{type ShipSymbol}
+import spacetraders_models/timestamp.{type Timestamp}
 
 pub type Cooldown {
   Cooldown(
@@ -20,7 +19,7 @@ pub fn decoder() -> Decoder(Cooldown) {
   use expiration <- decode.optional_field(
     "expiration",
     option.None,
-    decode.optional(time.rfc3339_timestamp_decoder()),
+    decode.optional(timestamp.decoder()),
   )
   decode.success(Cooldown(
     ship_symbol:,

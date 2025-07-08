@@ -1,8 +1,7 @@
 import gleam/dynamic/decode.{type Decoder}
 import gleam/option.{type Option}
-import gleam/time/timestamp.{type Timestamp}
 import spacetraders_models/account_id.{type AccountId}
-import spacetraders_models/internal/time
+import spacetraders_models/timestamp.{type Timestamp}
 
 pub type Account {
   Account(
@@ -25,6 +24,6 @@ pub fn decoder() -> Decoder(Account) {
     option.None,
     decode.optional(decode.string),
   )
-  use created_at <- decode.field("createdAt", time.rfc3339_timestamp_decoder())
+  use created_at <- decode.field("createdAt", timestamp.decoder())
   decode.success(Account(id:, email:, token:, created_at:))
 }
