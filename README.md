@@ -7,10 +7,10 @@
 gleam add spacetraders_models@1
 ```
 ```gleam
-import spacetraders_models
+import spacetraders_models/faction_symbol
 
 pub fn main() -> Nil {
-  // TODO: An example of the project in use
+  echo faction_symbol.Cosmic
 }
 ```
 
