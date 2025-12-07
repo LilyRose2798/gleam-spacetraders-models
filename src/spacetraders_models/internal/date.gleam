@@ -31,7 +31,7 @@ pub fn decoder() -> Decoder(Date) {
   }
 }
 
-pub fn encode(date: Date) -> Json {
+pub fn to_json(date: Date) -> Json {
   json.string(
     int.to_string(date.year)
     <> "-"

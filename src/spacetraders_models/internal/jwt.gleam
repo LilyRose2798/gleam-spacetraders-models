@@ -4,8 +4,8 @@ import gleam/json
 import gleam/option.{type Option}
 import gleam/result
 import gleam/string
-import spacetraders_models/date.{type Date}
-import spacetraders_models/timestamp.{type Timestamp}
+import spacetraders_models/internal/date.{type Date}
+import spacetraders_models/internal/timestamp.{type Timestamp}
 
 pub type JwtDecodeError {
   MissingHeader

@@ -22,6 +22,6 @@ pub fn decoder() -> Decoder(Timestamp) {
   }
 }
 
-pub fn encode(timestamp: Timestamp) -> Json {
+pub fn to_json(timestamp: Timestamp) -> Json {
   json.string(timestamp.to_rfc3339(timestamp, calendar.utc_offset))
 }
