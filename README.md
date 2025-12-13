@@ -4,13 +4,13 @@
 [![Hex Docs](https://img.shields.io/badge/hex-docs-ffaff3)](https://hexdocs.pm/spacetraders_models/)
 
 ```sh
-gleam add spacetraders_models@1
+gleam add spacetraders_models@2
 ```
 ```gleam
-import spacetraders_models/faction_symbol
+import spacetraders_models
 
 pub fn main() -> Nil {
-  echo faction_symbol.Cosmic
+  echo spacetraders_models.FactionCosmic
 }
 ```
 
