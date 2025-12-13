@@ -3,7 +3,7 @@ version = "2.0.0"
 gleam = ">= 1.11.0"
 description = "Gleam types for the spacetraders.io game API"
 licences = ["MIT"]
-repository = { type = "forgejo", host = "git.7cs.dev", user = "lily", repo = "gleam-spacetraders-models" }
+repository = { type = "forgejo", host = "whitespace.moe", user = "lily", repo = "gleam-spacetraders-models" }
 
 [dependencies]
 gleam_stdlib = ">= 0.44.0 and < 2.0.0"
